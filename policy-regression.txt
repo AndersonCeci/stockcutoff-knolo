@@ -1,0 +1,3 @@
+Exit: 1
+knolo: Policy root does not match the image. Nothing was written.
+PASS: mismatched policy rejected before mount configuration was created.

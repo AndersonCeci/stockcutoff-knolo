@@ -97,8 +97,7 @@ to post a transaction. This is an operational example, not an accounting or
 inventory audit standard.
 
 No private data, session logs, customer records, secrets, private memory or
-transcripts are included. OpenAI AI assistance authored and tested the original pack
-and code; the account owner authorizes submission of the challenge entry.
+transcripts are included. 
 
 ## Technical references
 
@@ -109,3 +108,48 @@ and code; the account owner authorizes submission of the challenge entry.
 All three source rule cards, fictional data and checker were authored specifically
 for this example, not copied from a competitor or third party. Knolo dependencies
 retain their own licenses.
+
+## Optional evidence-gated inventory checker
+
+Download [stockcutoff-verified-source.zip](stockcutoff-verified-source.zip) for the complete runnable extension and unchanged original receipt evidence.
+
+
+The original checker and its sample receipts are independently useful, but a host
+must not mistake a verified receipt for permission to apply an adjustment.
+This extension connects the two workflows with an explicit fail-closed boundary:
+
+```sh
+node verified-check.mjs source/missing.json
+node verified-check.mjs source/mismatch.json   # HOLD, exit 1
+node --test gated.test.mjs
+bash policy-regression.sh
+```
+
+The wrapper uses the exact published CLI to verify and cite **all three** rule
+receipts. It snapshots the pack and receipts into a private temporary directory,
+checks the independently reviewed, compiled-in image byte digest, state root,
+policy root, receipt principal, query plan and authorized first-hit object for
+each rule, and refuses a correction when any check fails. The exported JSON
+contains the byte SHA-256 of the supplied case file and the three actual
+receipt/citation pairs. Untrusted `*.search.json`, `pins.json` and
+`*.verify.json` files do not influence that decision. The verifier does not
+require the recipient to mount a pack or access any service.
+
+A valid receipt for SC-03 supplied in place of SC-01 fails the rule binding even
+if auxiliary metadata is rewritten. A missing receipt, altered policy root or
+modified image fails closed. Verified rule evidence cannot override a malformed
+or inconsistent business case. A different case may legitimately produce a new
+result but must have its own case digest. The genuine mount-policy negative test
+shows the published CLI rejects unrelated policy roots before creating a mount.
+
+The case digest is a local integrity reference, not a digital signature or a
+receipt-backed proof of the reconciliation. In particular, the receipt principal
+`box:reader` authorizes knowledge reading, **not** the identity of the current
+operator or the authority to post a transaction. Redaction hides the original
+caller. Explicitly review new pack, policy and rule pins in code before upgrading
+this demonstration; do not learn a trust anchor from the incoming receipt.
+The original v5 image, pins and all three receipts are unchanged.
+
+Actual output: `evidence/gated-missing.json` (verified advisory recommendation
+-2, candidate 108), `evidence/gated-test-results.txt` (seven passing adversarial
+regressions) and `evidence/policy-regression.txt` (mount refused, exit 1).

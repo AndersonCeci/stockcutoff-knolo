@@ -1,0 +1,63 @@
+{
+  "format": "stockcutoff-verified-review-v1",
+  "inputDigest": "sha256-bd74700f233d563c135a492a1b060d3551b1ec61a6a38fa73b9ec4f32bef6deb",
+  "evidence": {
+    "status": "VERIFIED",
+    "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+    "principal": "box:reader",
+    "rules": [
+      {
+        "rule": "SC-01",
+        "objectId": "sha256-33dff2be999b935711e85614c0db6ed9894442de94ace53fc29ec82434060c05",
+        "receiptId": "qr_34bc5f62874e4263a1202201",
+        "citation": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-0f94640ed3bdc4519cbf6c95b6862cd00389f2419cbf572c18693fd857865d00",
+          "pack": {
+            "byteSha256": "d909e54bc8fd0a0f0f46ce9044eda8d6d2721b87fdaea9ab815d4919e8a626c5",
+            "stateRoot": "sha256-697b7af7df6122eb0a2b98320f5bef32aeb675e350bb4c451bca7f659a65ea22"
+          }
+        }
+      },
+      {
+        "rule": "SC-02",
+        "objectId": "sha256-63614cc47edee6cb2e5ac24c896088b858d0c80898813c193d84d7f7c65d7f99",
+        "receiptId": "qr_eeaebf95b2cc477fb43a91f5",
+        "citation": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-262f68af58d34037e9b5f63d36965d025fac5ae00093661a65992237be10f776",
+          "pack": {
+            "byteSha256": "d909e54bc8fd0a0f0f46ce9044eda8d6d2721b87fdaea9ab815d4919e8a626c5",
+            "stateRoot": "sha256-697b7af7df6122eb0a2b98320f5bef32aeb675e350bb4c451bca7f659a65ea22"
+          }
+        }
+      },
+      {
+        "rule": "SC-03",
+        "objectId": "sha256-3a9eda7ee4d340b2e1ba974a0b86a7644eeb54800baac48681791c01c11c9d2e",
+        "receiptId": "qr_6caf4dd39c034a588d89aaa6",
+        "citation": {
+          "version": "knolo-verified-answer-v1",
+          "bundleSha256": "sha256-da2d8e44872615d1a53c9d7ea5a24830364c1a2ed7dfc71fe2db6f3dd8a4e9d0",
+          "pack": {
+            "byteSha256": "d909e54bc8fd0a0f0f46ce9044eda8d6d2721b87fdaea9ab815d4919e8a626c5",
+            "stateRoot": "sha256-697b7af7df6122eb0a2b98320f5bef32aeb675e350bb4c451bca7f659a65ea22"
+          }
+        }
+      }
+    ]
+  },
+  "result": {
+    "decision": "REVIEW_CORRECTION",
+    "reason": "COUNT_ALIGNED",
+    "expectedAtCount": 90,
+    "counted": 88,
+    "ledgerAtReview": 110,
+    "variance": -2,
+    "correction": -2,
+    "candidateAtReview": 108,
+    "postCountNet": 20,
+    "inTransit": []
+  },
+  "limitation": "Receipt verification authenticates replay against the reviewed knowledge image and policy, not the case facts, caller identity, or authority to post an adjustment."
+}

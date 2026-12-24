@@ -1,0 +1,15 @@
+✔ valid receipts, real CLI and the input byte digest bind an advisory correction (1111.907757ms)
+✔ valid rule evidence does not override a business HOLD (925.617455ms)
+✔ missing receipt with available arithmetic fails closed (292.630832ms)
+✔ a different valid receipt and forged auxiliary search metadata do not establish rule binding (134.077485ms)
+✔ a changed claimed policy in a receipt fails closed (139.889687ms)
+✔ pack bytes and untrusted on-disk pin metadata cannot replace compiled trust anchors (0.827923ms)
+✔ same valid receipts but changed input yield a new case digest, not false proof of prior case (954.816188ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3723.024169
