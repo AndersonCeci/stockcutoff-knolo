@@ -1,0 +1,108 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "d909e54bc8fd0a0f0f46ce9044eda8d6d2721b87fdaea9ab815d4919e8a626c5",
+    "stateRoot": "sha256-697b7af7df6122eb0a2b98320f5bef32aeb675e350bb4c451bca7f659a65ea22"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_6caf4dd39c034a588d89aaa6",
+    "createdAt": "2026-12-24T19:07:42.928Z",
+    "imageId": "skills",
+    "byteSha256": "d909e54bc8fd0a0f0f46ce9044eda8d6d2721b87fdaea9ab815d4919e8a626c5",
+    "stateRoot": "sha256-697b7af7df6122eb0a2b98320f5bef32aeb675e350bb4c451bca7f659a65ea22",
+    "query": "stock adjustment operator review",
+    "match": "all",
+    "hitCount": 1,
+    "durationMs": 4,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-697b7af7df6122eb0a2b98320f5bef32aeb675e350bb4c451bca7f659a65ea22",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 4,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "stock",
+              "phrase": false
+            },
+            {
+              "text": "adjustment",
+              "phrase": false
+            },
+            {
+              "text": "operator",
+              "phrase": false
+            },
+            {
+              "text": "review",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-441d3ddf43affb9f11bc79dc8fcf49a63b9978fc99a7405703fa66486ccf3659",
+      "hits": [
+        {
+          "objectId": "sha256-3a9eda7ee4d340b2e1ba974a0b86a7644eeb54800baac48681791c01c11c9d2e",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-676496c36a7feaf10575325e024fd79b14140b11c834168a52f4591faebe536d"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-697b7af7df6122eb0a2b98320f5bef32aeb675e350bb4c451bca7f659a65ea22",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-441d3ddf43affb9f11bc79dc8fcf49a63b9978fc99a7405703fa66486ccf3659",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-3a9eda7ee4d340b2e1ba974a0b86a7644eeb54800baac48681791c01c11c9d2e",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-1e85cb1e0ab67457735ab57fda0d191f62a21db1b97dee23de25837c0b7b796f"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-3a9eda7ee4d340b2e1ba974a0b86a7644eeb54800baac48681791c01c11c9d2e",
+        "start": 0,
+        "end": 1016
+      }
+    ]
+  }
+}

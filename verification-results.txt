@@ -1,0 +1,4 @@
+cutoff verified and cited qr_34bc5f62874e4263a1202201 sha256-0f94640ed3bdc4519cbf6c95b6862cd00389f2419cbf572c18693fd857865d00
+transfer verified and cited qr_eeaebf95b2cc477fb43a91f5 sha256-262f68af58d34037e9b5f63d36965d025fac5ae00093661a65992237be10f776
+review verified and cited qr_6caf4dd39c034a588d89aaa6 sha256-da2d8e44872615d1a53c9d7ea5a24830364c1a2ed7dfc71fe2db6f3dd8a4e9d0
+6 valid-but-wrong-topic swaps rejected; one-byte pack corruption rejected.

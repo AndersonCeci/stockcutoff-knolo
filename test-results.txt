@@ -1,0 +1,20 @@
+independent cutoff cases: 30342
+✔ cutoff avoids false variance of -20 after later receipt (0.921543ms)
+✔ missing two at count remains -2 after receipt (0.115353ms)
+✔ uncertain boundary holds (0.087982ms)
+✔ incomplete journal holds (0.082144ms)
+✔ dispatch remains in transit; no destination receipt inferred (0.182894ms)
+✔ matched arrival clears in-transit, no double count on dispatch bin (0.112779ms)
+✔ mismatched receipt holds (0.094471ms)
+✔ duplicate event holds (0.072819ms)
+✔ wrong unit holds (0.098809ms)
+✔ negative candidate holds (0.163345ms)
+✔ exhaustive aligned counts across bounded before/after changes (62.210391ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 148.527388
