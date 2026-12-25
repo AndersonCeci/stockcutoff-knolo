@@ -1,5 +1,25 @@
 # StockCutoff — independently review an inventory count before proposing an adjustment
 
+## Update (25 December): StockCutoff v2 — independently reproduced and repinned
+
+The original Lane 3 submission and v1 evidence below remain unchanged. The Windows review found a real cross-platform execution issue and new warehouse scenarios; both before/after results were independently reproduced on Linux. The extended checker is now backed by an explicitly versioned v2 rule contract, fresh Knolo MCP query receipts, and a new byte pin rather than reusing v1 rules for features they excluded.
+
+| Evaluation | Original | V2 |
+|---|---:|---:|
+| 26-case synthetic development/evaluation suite | 9/26 (34.62%) | 26/26 (100%) |
+| 14-case synthetic post-change holdout | 8/14 (57.14%) | 14/14 (100%) |
+| Original bounded unit suite | 11/11 | 11/11 |
+
+All 40 expected outputs matched with actual V2 Knolo-gated batch verification on Linux. Three rule receipts were verified and cited; the V2 pack reproduced byte-identically from a fresh publisher-to-receiver build. This is synthetic evaluation, not a claim of real-world accuracy or externally blind validation.
+
+- [V2 complete source, knowledge image, receipts, reproduction scripts and results](StockCutoff-V2-verified-source.zip)
+- [V2 results, exact pins, limitations and commands](STOCKCUTOFF-V2-RESULTS.md)
+- [Offline operator workbench](StockCutoff-V2-operator-workbench.html) (download and open locally)
+- [Original Windows independent review evidence, unchanged](StockCutoff-Windows-independent-review.zip)
+
+The following historical sections describe the original V1 submission.
+
+
 Lane 3 entry for the [Knolo challenge #294](https://github.com/HiveForensics-AI/knolo-core/issues/294).
 Original synthetic demonstration; Apache-2.0.
 
