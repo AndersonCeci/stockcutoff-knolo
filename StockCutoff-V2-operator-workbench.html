@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockCutoff — Warehouse Operator Shift Review Workbench (Synthetic Demo)</title>
+<style>
+  :root {
+    --bg: #f4f6f9; --card: #ffffff; --ink: #17202a; --muted: #566573; --border: #d5dce4;
+    --ok-bg: #e6f4ea; --ok-fg: #137333;
+    --warn-bg: #fef3c7; --warn-fg: #92400e;
+    --hold-bg: #fde8e8; --hold-fg: #9b1c1c;
+    --accent: #1d4ed8; --code-bg: #f1f5f9;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.45; }
+  .wrap-page { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; }
+  .banner { background: #0f172a; color: #f8fafc; border-radius: 10px; padding: 18px 22px; margin-bottom: 18px; }
+  .banner h1 { margin: 0 0 6px; font-size: 1.35rem; }
+  .banner .meta { color: #cbd5e1; font-size: 0.88rem; }
+  .prov-strip { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 8px; padding: 12px 16px; margin-bottom: 20px; font-size: 0.9rem; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .kpi .num { font-size: 1.65rem; font-weight: 700; }
+  .kpi .lbl { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
+  h2 { margin: 0 0 12px; font-size: 1.1rem; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.02em; }
+  .badge-ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .badge-hold { background: var(--hold-bg); color: var(--hold-fg); }
+  .rule-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; background: #fafbfd; }
+  .rule-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 14px; font-size: 0.84rem; }
+  .kv-grid span { display: block; color: var(--muted); font-size: 0.74rem; text-transform: uppercase; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--code-bg); border-radius: 4px; }
+  code { padding: 1px 5px; font-size: 0.8rem; }
+  .mono-sm { font-size: 0.76rem; }
+  .wrap { word-break: break-all; }
+  pre { padding: 10px; overflow-x: auto; font-size: 0.76rem; margin: 4px 0 0; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+  .json-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 8px; }
+  .json-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .filters button { border: 1px solid var(--border); background: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.84rem; }
+  .filters button.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 11px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; border-top: none; }
+  .arith { margin: 6px 0 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; background: #f8fafc; padding: 5px 8px; border-left: 3px solid #94a3b8; }
+  .muted { color: var(--muted); font-size: 0.82rem; }
+  .proof-box { border-left: 4px solid var(--ok-fg); background: #f8fafc; padding: 12px 14px; border-radius: 6px; font-size: 0.88rem; }
+  .limitation { font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap-page">
+  <div class="banner">
+    <h1>StockCutoff — Warehouse Cycle-Count Shift Review Workbench</h1>
+    <div class="meta">Site: <strong>SYNTH-DC-04</strong> &bull; Shift: <strong>SHIFT-2026-12-25-EVE</strong> &bull; Generated: 2026-12-25T22:24:00.200Z &bull; Official Knolo CLI Gate: <strong>VERIFIED</strong></div>
+  </div>
+
+  <div class="prov-strip">
+    <strong>Explicit Provenance &amp; Read-Only Boundary:</strong> All five count packets are 100% synthetic demonstration data (no real customer, employee, or ERP records). StockCutoff is strictly read-only and never modifies inventory. Knolo receipts verify deterministic retrieval and policy replay against the pinned knowledge image — they do <strong>not</strong> prove physical shelf counts or grant authority to post ERP stock adjustments.
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="num">5</div><div class="lbl">Shift Bins Reviewed</div></div>
+    <div class="kpi"><div class="num" style="color:var(--ok-fg)">1</div><div class="lbl">No Correction</div></div>
+    <div class="kpi"><div class="num" style="color:var(--warn-fg)">1</div><div class="lbl">Supervisor Review</div></div>
+    <div class="kpi"><div class="num" style="color:var(--hold-fg)">3</div><div class="lbl">Held / Blocked</div></div>
+    <div class="kpi"><div class="num">1233.43 ms</div><div class="lbl">Verified Batch Time</div></div>
+  </div>
+
+  <section>
+    <h2>1. Official Knolo Rule-Pack Verification &amp; Citation Gate (<code>@knolo/cli@6.2.11</code>)</h2>
+    <div class="kv-grid" style="margin-bottom:12px;">
+      <div><span>Pinned Pack SHA-256</span><code class="wrap">8bc8d0f17b80aa6e7ad416f73656eaa918d4c78db63df305e7c758a47d44f5ab</code></div>
+      <div><span>Pinned State Root</span><code class="wrap">sha256-12d6315272a9ee900cc760899031941abafcf5ed7efbf3b588e4937cb2d0472a</code></div>
+      <div><span>Pinned Policy Root</span><code class="wrap">sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336</code></div>
+    </div>
+    
+  <div class="rule-card">
+    <div class="rule-head">
+      <span class="badge badge-ok">SC-01 VERIFIED</span>
+      <strong>cutoff</strong>
+      <code class="mono-sm">query: "stock count cutoff boundary"</code>
+    </div>
+    <div class="kv-grid">
+      <div><span>Receipt ID</span><code>qr_529721dadfda45d6957164a2</code></div>
+      <div><span>Integrity / Decision</span><code>record-and-replay / allow</code></div>
+      <div><span>Principal / Redacted</span><code>box:reader / callerRedacted=true</code></div>
+      <div><span>Citation Bundle SHA-256</span><code class="wrap">sha256-4e16503583e9e7fad9ec7c8ab4fe9007524279040fb22368a303151b66f3aa0a</code></div>
+      <div><span>Chunk Object ID</span><code class="wrap">sha256-49217ebac3e2583bc74c4c5641d0613c1dad44b623187ed6d47f8c7fc5162d13</code></div>
+    </div>
+    <details>
+      <summary>Inspect raw official <code>knolo receipt verify</code> &amp; <code>knolo receipt cite</code> JSON</summary>
+      <div class="json-pair">
+        <div>
+          <div class="json-label">knolo receipt verify</div>
+          <pre>{
+  &quot;ok&quot;: true,
+  &quot;version&quot;: &quot;knolo-receipt-bundle-v1&quot;,
+  &quot;type&quot;: &quot;openclaw-knolo-query-v1&quot;,
+  &quot;receiptId&quot;: &quot;qr_529721dadfda45d6957164a2&quot;,
+  &quot;byteSha256&quot;: &quot;8bc8d0f17b80aa6e7ad416f73656eaa918d4c78db63df305e7c758a47d44f5ab&quot;,
+  &quot;stateRoot&quot;: &quot;sha256-12d6315272a9ee900cc760899031941abafcf5ed7efbf3b588e4937cb2d0472a&quot;,
+  &quot;principal&quot;: &quot;box:reader&quot;,
+  &quot;redactedCaller&quot;: true,
+  &quot;integrity&quot;: &quot;record-and-replay&quot;,
+  &quot;decision&quot;: &quot;allow&quot;
+}</pre>
+        </div>
+        <div>
+          <div class="json-label">knolo receipt cite</div>
+          <pre>{
+  &quot;version&quot;: &quot;knolo-verified-answer-v1&quot;,
+  &quot;bundleSha256&quot;: &quot;sha256-4e16503583e9e7fad9ec7c8ab4fe9007524279040fb22368a303151b66f3aa0a&quot;,
+  &quot;pack&quot;: {
+    &quot;byteSha256&quot;: &quot;8bc8d0f17b80aa6e7ad416f73656eaa918d4c78db63df305e7c758a47d44f5ab&quot;,
+    &quot;stateRoot&quot;: &quot;sha256-12d6315272a9ee900cc760899031941abafcf5ed7efbf3b588e4937cb2d0472a&quot;
+  }
+}</pre>
+        </div>
+      </div>
+    </details>
+  </div>
+
+
+  <div class="rule-card">
+    <div class="rule-head">
+      <span class="badge badge-ok">SC-02 VERIFIED</span>
+      <strong>transfer</strong>
+      <code class="mono-sm">query: "stock transfer custody transit"</code>
+    </div>
+    <div class="kv-grid">
+      <div><span>Receipt ID</span><code>qr_4532b564f76a405e9bc17a39</code></div>
+      <div><span>Integrity / Decision</span><code>record-and-replay / allow</code></div>
+      <div><span>Principal / Redacted</span><code>box:reader / callerRedacted=true</code></div>
+      <div><span>Citation Bundle SHA-256</span><code class="wrap">sha256-8f3bfeaac19d9a1b1bf7ed2171d4ae0d128b3ba4b9aaa5e2979732ccd143069b</code></div>
+      <div><span>Chunk Object ID</span><code class="wrap">sha256-90b5bfa6ece0f0446d7c2d3cf47cf9c45af0b06d566dd920eae11c7c59d1b732</code></div>
+    </div>
+    <details>
+      <summary>Inspect raw official <code>knolo receipt verify</code> &amp; <code>knolo receipt cite</code> JSON</summary>
+      <div class="json-pair">
+        <div>
+          <div class="json-label">knolo receipt verify</div>
+          <pre>{
+  &quot;ok&quot;: true,
+  &quot;version&quot;: &quot;knolo-receipt-bundle-v1&quot;,
+  &quot;type&quot;: &quot;openclaw-knolo-query-v1&quot;,
+  &quot;receiptId&quot;: &quot;qr_4532b564f76a405e9bc17a39&quot;,
+  &quot;byteSha256&quot;: &quot;8bc8d0f17b80aa6e7ad416f73656eaa918d4c78db63df305e7c758a47d44f5ab&quot;,
+  &quot;stateRoot&quot;: &quot;sha256-12d6315272a9ee900cc760899031941abafcf5ed7efbf3b588e4937cb2d0472a&quot;,
+  &quot;principal&quot;: &quot;box:reader&quot;,
+  &quot;redactedCaller&quot;: true,
+  &quot;integrity&quot;: &quot;record-and-replay&quot;,
+  &quot;decision&quot;: &quot;allow&quot;
+}</pre>
+        </div>
+        <div>
+          <div class="json-label">knolo receipt cite</div>
+          <pre>{
+  &quot;version&quot;: &quot;knolo-verified-answer-v1&quot;,
+  &quot;bundleSha256&quot;: &quot;sha256-8f3bfeaac19d9a1b1bf7ed2171d4ae0d128b3ba4b9aaa5e2979732ccd143069b&quot;,
+  &quot;pack&quot;: {
+    &quot;byteSha256&quot;: &quot;8bc8d0f17b80aa6e7ad416f73656eaa918d4c78db63df305e7c758a47d44f5ab&quot;,
+    &quot;stateRoot&quot;: &quot;sha256-12d6315272a9ee900cc760899031941abafcf5ed7efbf3b588e4937cb2d0472a&quot;
+  }
+}</pre>
+        </div>
+      </div>
+    </details>
+  </div>
+
+
+  <div class="rule-card">
+    <div class="rule-head">
+      <span class="badge badge-ok">SC-03 VERIFIED</span>
+      <strong>review</strong>
+      <code class="mono-sm">query: "stock adjustment operator review"</code>
+    </div>
+    <div class="kv-grid">
+      <div><span>Receipt ID</span><code>qr_dcb5e68e9e90496bab2fb40f</code></div>
+      <div><span>Integrity / Decision</span><code>record-and-replay / allow</code></div>
+      <div><span>Principal / Redacted</span><code>box:reader / callerRedacted=true</code></div>
+      <div><span>Citation Bundle SHA-256</span><code class="wrap">sha256-2ec3effc2b2f7cf3aa172f5744c6f1c885f589cdb65f2037155a05dcc68f665e</code></div>
+      <div><span>Chunk Object ID</span><code class="wrap">sha256-6667f4a771a429132d11781287f70ad0c20c7f74bc9f31aa5d3c8a48152f388c</code></div>
+    </div>
+    <details>
+      <summary>Inspect raw official <code>knolo receipt verify</code> &amp; <code>knolo receipt cite</code> JSON</summary>
+      <div class="json-pair">
+        <div>
+          <div class="json-label">knolo receipt verify</div>
+          <pre>{
+  &quot;ok&quot;: true,
+  &quot;version&quot;: &quot;knolo-receipt-bundle-v1&quot;,
+  &quot;type&quot;: &quot;openclaw-knolo-query-v1&quot;,
+  &quot;receiptId&quot;: &quot;qr_dcb5e68e9e90496bab2fb40f&quot;,
+  &quot;byteSha256&quot;: &quot;8bc8d0f17b80aa6e7ad416f73656eaa918d4c78db63df305e7c758a47d44f5ab&quot;,
+  &quot;stateRoot&quot;: &quot;sha256-12d6315272a9ee900cc760899031941abafcf5ed7efbf3b588e4937cb2d0472a&quot;,
+  &quot;principal&quot;: &quot;box:reader&quot;,
+  &quot;redactedCaller&quot;: true,
+  &quot;integrity&quot;: &quot;record-and-replay&quot;,
+  &quot;decision&quot;: &quot;allow&quot;
+}</pre>
+        </div>
+        <div>
+          <div class="json-label">knolo receipt cite</div>
+          <pre>{
+  &quot;version&quot;: &quot;knolo-verified-answer-v1&quot;,
+  &quot;bundleSha256&quot;: &quot;sha256-2ec3effc2b2f7cf3aa172f5744c6f1c885f589cdb65f2037155a05dcc68f665e&quot;,
+  &quot;pack&quot;: {
+    &quot;byteSha256&quot;: &quot;8bc8d0f17b80aa6e7ad416f73656eaa918d4c78db63df305e7c758a47d44f5ab&quot;,
+    &quot;stateRoot&quot;: &quot;sha256-12d6315272a9ee900cc760899031941abafcf5ed7efbf3b588e4937cb2d0472a&quot;
+  }
+}</pre>
+        </div>
+      </div>
+    </details>
+  </div>
+
+    <div class="limitation">Receipt verification authenticates replay against the reviewed knowledge image and policy, not the case facts, caller identity, or authority to post an adjustment.</div>
+  </section>
+
+  <section>
+    <h2>2. Operator Shift Queue (Interactive Filter)</h2>
+    <div class="filters">
+      <button class="active" onclick="filterRows('ALL', this)">All (5)</button>
+      <button onclick="filterRows('REVIEW_CORRECTION', this)">Supervisor Review (1)</button>
+      <button onclick="filterRows('HOLD', this)">Hold / Investigate (3)</button>
+      <button onclick="filterRows('NO_CORRECTION', this)">No Correction (1)</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%">Packet / Bin</th>
+          <th style="width:17%">Decision</th>
+          <th style="width:43%">Reconciliation Replay &amp; Provenance</th>
+          <th style="width:25%">Operator Next Step</th>
+        </tr>
+      </thead>
+      <tbody id="queue-body">
+        
+  <tr data-decision="NO_CORRECTION">
+    <td><strong>PKT-01</strong><br><span class="muted">DEMO-HEX-M8</span><br><span class="muted">Bin ZONE-A-01</span></td>
+    <td><span class="badge badge-ok">NO_CORRECTION</span><br><span class="muted mono-sm">COUNT_ALIGNED</span></td>
+    <td>
+      <div>Fastener bin with pack/carton UOM conversions and post-count replenishment; zero true variance.</div>
+      <div class="arith">Expected@count: 340 | Counted: 340 | Var: +0 | Post-count net: +200 | Ledger@review: 540 | Candidate: 540</div>
+      <div class="muted">Window: seq 9000 &rarr; count 9001 &rarr; review 9002 | In-transit: None</div>
+      <div class="muted mono-sm wrap">Case SHA-256: sha256-1c1a384a9639a9180eeec4ba20f1aa14072ea828051b41765db0c3094cd07297</div>
+    </td>
+    <td>No inventory adjustment needed. Close cycle-count task and retain audit record.</td>
+  </tr>
+
+  <tr data-decision="REVIEW_CORRECTION">
+    <td><strong>PKT-02</strong><br><span class="muted">DEMO-VLV-32</span><br><span class="muted">Bin ZONE-B-04</span></td>
+    <td><span class="badge badge-warn">REVIEW_CORRECTION</span><br><span class="muted mono-sm">COUNT_ALIGNED</span></td>
+    <td>
+      <div>Valve bin with partial transfer arrival (10 of 16 arrived, 6 still in transit), restock return, and verified -3 count shortage for supervisor review.</div>
+      <div class="arith">Expected@count: 37 | Counted: 34 | Var: -3 | Post-count net: -5 | Ledger@review: 32 | Candidate: 29</div>
+      <div class="muted">Window: seq 9100 &rarr; count 9103 &rarr; review 9104 | In-transit: DTR-9101: 6 each (DOCK-SYNTH-1 -&gt; ZONE-B-04)</div>
+      <div class="muted mono-sm wrap">Case SHA-256: sha256-2835b0d2189398c00330af91237bacede3182a0183ca6860b4ab2d98fb91ebc5</div>
+    </td>
+    <td>Route advisory candidate (-3 -&gt; review balance 29) to authorized supervisor for independent review before any ERP posting.</td>
+  </tr>
+
+  <tr data-decision="HOLD">
+    <td><strong>PKT-03</strong><br><span class="muted">DEMO-SNS-18</span><br><span class="muted">Bin ZONE-C-09</span></td>
+    <td><span class="badge badge-hold">HOLD</span><br><span class="muted mono-sm">DUPLICATE_SOURCE_EVENT</span></td>
+    <td>
+      <div>Sensor bin where a retried WMS receiving message created two ledger rows sharing sourceEventId; checker holds to prevent a false -12 adjustment.</div>
+      <div class="arith">Blocked (DUPLICATE_SOURCE_EVENT) — no adjustment emitted</div>
+      <div class="muted">Window: seq 9200 &rarr; count 9202 &rarr; review 9202 | In-transit: None</div>
+      <div class="muted mono-sm wrap">Case SHA-256: sha256-99f05277889133de373282c7e920344d3252d0b51a22ab90a7e6c1655eb133b3</div>
+    </td>
+    <td>Hold adjustment. Deduplicate retried WMS/ERP source event before re-running cutoff check.</td>
+  </tr>
+
+  <tr data-decision="HOLD">
+    <td><strong>PKT-04</strong><br><span class="muted">DEMO-RLY-12</span><br><span class="muted">Bin ZONE-D-02</span></td>
+    <td><span class="badge badge-hold">HOLD</span><br><span class="muted mono-sm">CONFLICTING_COUNTS</span></td>
+    <td>
+      <div>Relay bin with conflicting blind operator counts (44 vs 41); checker holds and routes to physical recount.</div>
+      <div class="arith">Blocked (CONFLICTING_COUNTS) — no adjustment emitted</div>
+      <div class="muted">Window: seq 9300 &rarr; count 9301 &rarr; review 9301 | In-transit: None</div>
+      <div class="muted mono-sm wrap">Case SHA-256: sha256-59dca2e004d80b07b40d16909b3411c3c4655e12e9b4f51549e74f87348112f1</div>
+    </td>
+    <td>Hold adjustment. Dispatch independent blind recount to resolve count discrepancy.</td>
+  </tr>
+
+  <tr data-decision="HOLD">
+    <td><strong>PKT-05</strong><br><span class="muted">DEMO-HSE-06</span><br><span class="muted">Bin ZONE-E-07</span></td>
+    <td><span class="badge badge-hold">HOLD</span><br><span class="muted mono-sm">MISSING_MOVEMENT_EVIDENCE</span></td>
+    <td>
+      <div>Hose bin with a receiving line missing proof-of-delivery evidence; checker holds until receiving documentation is verified.</div>
+      <div class="arith">Blocked (MISSING_MOVEMENT_EVIDENCE) — no adjustment emitted</div>
+      <div class="muted">Window: seq 9400 &rarr; count 9401 &rarr; review 9401 | In-transit: None</div>
+      <div class="muted mono-sm wrap">Case SHA-256: sha256-83ed0d1899e4634da6192eb418ee0666a78f786af315c18b7e0c713f6773ecf0</div>
+    </td>
+    <td>Hold adjustment. Attach verified receiving/shipping POD for flagged movement before re-evaluating.</td>
+  </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>3. Live Fail-Closed Gate Verification (Missing Receipt Check)</h2>
+    <div class="proof-box">
+      <span class="badge badge-ok">FAIL-CLOSED VERIFIED</span>
+      <strong>Missing mandatory transfer.receipt.json on PKT-02 (which otherwise has valid arithmetic -3)</strong><br>
+      Observed: <code>evidence.status=HOLD</code> (<code>MISSING_EVIDENCE_OR_INPUT</code>) &rarr;
+      <code>result.decision=HOLD</code> (<code>EVIDENCE_NOT_TRUSTED</code>, <code>correction=null</code>).
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Independent CLI Re-Verification Commands</h2>
+    <pre>node verify.mjs
+node verified-check.mjs demo/packets/PKT-02-shortage-partial-transfer.json
+node node_modules/@knolo/cli/bin/knolo.mjs receipt verify evidence/cutoff.receipt.json --pack evidence/skills.v5
+node node_modules/@knolo/cli/bin/knolo.mjs receipt cite   evidence/cutoff.receipt.json --pack evidence/skills.v5</pre>
+  </section>
+</div>
+<script>
+function filterRows(decision, btn) {
+  document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#queue-body tr').forEach(tr => {
+    tr.style.display = (decision === 'ALL' || tr.dataset.decision === decision) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
